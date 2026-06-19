@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>LLM Atelier</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <h1>LLM Atelier</h1>
+        <p>Local PEFT training workbench</p>
+      </div>
+      <button id="refreshBtn" class="iconButton" title="Refresh state">Refresh</button>
+    </header>
+
+    <main class="shell">
+      <section class="panel modelsPanel">
+        <div class="sectionTitle">
+          <h2>Models</h2>
+          <span id="modelCount">0 ready</span>
+        </div>
+        <div id="modelList" class="modelList"></div>
+      </section>
+
+      <section class="panel dataPanel">
+        <div class="sectionTitle">
+          <h2>Training Source</h2>
+          <span id="datasetCount">0 datasets</span>
+        </div>
+
+        <label class="field">
+          <span>Dataset name</span>
+          <input id="datasetName" value="atelier_dataset" />
+        </label>
+
+        <div class="tabs" role="tablist">
+          <button class="tab active" data-tab="text">Text</button>
+          <button class="tab" data-tab="qa">Q&A</button>
+          <button class="tab" data-tab="documents">Documents</button>
+        </div>
+
+        <div id="tabText" class="tabPane active">
+          <textarea id="plainText" placeholder="Paste notes, manuals, examples, policies, or any text you want the model to learn from."></textarea>
+          <button id="saveTextDataset">Create Dataset</button>
+        </div>
+
+        <div id="tabQa" class="tabPane">
+          <div id="qaRows" class="qaRows"></div>
+          <div class="buttonRow">
+            <button id="addQaRow" class="secondary">Add Pair</button>
+            <button id="saveQaDataset">Create Dataset</button>
+          </div>
+        </div>
+
+        <div id="tabDocuments" class="tabPane">
+          <input id="docFiles" type="file" multiple accept=".txt,.md,.csv,.json,.pdf,.docx" />
+          <button id="saveDocDataset">Create Dataset</button>
+        </div>
+
+        <div class="subsection">
+          <h3>Available Datasets</h3>
+          <select id="datasetSelect"></select>
+        </div>
+
+        <div class="subsection">
+          <h3>Knowledge Base</h3>
+          <label class="field">
+            <span>Name</span>
+            <input id="knowledgeName" value="resume_assistant" />
+          </label>
+          <input id="knowledgeFiles" type="file" multiple accept=".txt,.md,.csv,.json,.pdf,.docx" />
+          <div class="buttonRow">
+            <button id="buildKnowledgeBtn">Build Index</button>
+            <button id="clearKnowledgeSelection" class="secondary">Use General Chat</button>
+          </div>
+          <select id="knowledgeSelect"></select>
+        </div>
+      </section>
+
+      <section class="panel trainPanel">
+        <div class="sectionTitle">
+          <h2>Fine Tune</h2>
+          <span id="jobStatus">Idle</span>
+        </div>
+
+        <label class="field">
+          <span>Adapter name</span>
+          <input id="adapterName" value="my_adapter" />
+        </label>
+        <div class="gridFields">
+          <label class="field">
+            <span>Epochs</span>
+            <input id="epochs" type="number" min="1" max="20" value="1" />
+          </label>
+          <label class="field">
+            <span>Batch</span>
+            <input id="batchSize" type="number" min="1" max="8" value="1" />
+          </label>
+          <label class="field">
+            <span>Learning rate</span>
+            <input id="learningRate" value="0.0002" />
+          </label>
+          <label class="field">
+            <span>Max length</span>
+            <input id="maxLength" type="number" min="128" max="4096" value="768" />
+          </label>
+        </div>
+        <button id="trainBtn">Start Training</button>
+
+        <div class="subsection">
+          <h3>Trained Adapters</h3>
+          <select id="adapterSelect"></select>
+        </div>
+
+        <div class="subsection">
+          <h3>Work Progress</h3>
+          <div id="jobList" class="jobList"></div>
+        </div>
+      </section>
+
+      <section class="panel chatPanel">
+        <div class="sectionTitle">
+          <h2>Chat Test</h2>
+          <span id="chatStatus">Ready</span>
+        </div>
+        <div id="chatMode" class="chatMode"></div>
+        <div id="chatLog" class="chatLog"></div>
+        <div id="sourceLog" class="sourceLog"></div>
+        <div class="chatInput">
+          <textarea id="prompt" placeholder="Ask using the active chat mode shown above."></textarea>
+          <button id="sendChat">Send</button>
+        </div>
+      </section>
+    </main>
+
+    <div id="toast" class="toast" hidden></div>
+    <script src="/static/app.js" type="module"></script>
+  </body>
+</html>

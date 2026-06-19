@@ -1,0 +1,67 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.python-version
+.venv/
+venv/
+env/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Local environment
+.env
+.env.*
+!.env.example
+
+# Build and packaging output
+build/
+dist/
+*.egg-info/
+wheelhouse/
+llm-atelier-portable/
+llm-atelier-portable.zip
+
+# Logs and local run files
+*.log
+*.tmp
+*.bak
+pip-log.txt
+
+# Runtime data: user documents, datasets, indexes, model weights
+data/uploads/*
+data/datasets/*
+data/knowledge_bases/*
+models/base/*
+models/adapters/*
+models/embeddings/*
+
+# Keep empty runtime directories in the public repository
+!data/uploads/.gitkeep
+!data/datasets/.gitkeep
+!data/knowledge_bases/.gitkeep
+!models/base/.gitkeep
+!models/adapters/.gitkeep
+!models/embeddings/.gitkeep
+
+# ML artifacts should never be committed accidentally
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.onnx
+*.gguf
+*.ckpt
+*.faiss
+tokenizer.json
+trainer_state.json
+training_args.bin
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
